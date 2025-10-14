@@ -6,7 +6,6 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY .env .
-COPY src .
+COPY src/ src/
 
-EXPOSE $API_PORT
-CMD ["python", "main.py"]
+CMD ["python", "-m", "src.main"]
