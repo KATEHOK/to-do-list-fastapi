@@ -1,9 +1,14 @@
 from pydantic_settings import BaseSettings
 
+
 class Settings(BaseSettings):
-    api_host: str = "0.0.0.0"
-    api_port: int = 8000
-    api_reload: bool = False
+    api_host: str
+    api_port: int
+    api_reload: bool
+    api_origins: str
 
     class Config:
         env_file = ".env"
+
+
+settings = Settings()
